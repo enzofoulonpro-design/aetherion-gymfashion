@@ -42,7 +42,7 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Programme Fondation — Débutant",
-    "description": "8 semaines, 4 séances par semaine. Poser des bases solides : technique, régularité et premiers gains de force.",
+    "description": "Push Pull Legs, 3 séances par semaine. PDF avec carnet de suivi.",
     "brand": {"@type": "Brand", "name": "Aetherion Gym"},
     "offers": {"@type": "Offer", "price": "19", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://aetherion-gymfashion.com/#programmes"}
   },
@@ -50,7 +50,7 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Programme Hypertrophie — Intermédiaire",
-    "description": "12 semaines, 5 séances par semaine. Prendre du muscle avec un volume d'entraînement pensé pour la croissance.",
+    "description": "Upper + Push Pull Legs, 4 séances par semaine. PDF avec carnet de suivi.",
     "brand": {"@type": "Brand", "name": "Aetherion Gym"},
     "offers": {"@type": "Offer", "price": "27", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://aetherion-gymfashion.com/#programmes"}
   },
@@ -58,15 +58,15 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Programme Élite — Avancé",
-    "description": "16 semaines, 5 séances par semaine. Guide nutrition inclus, phases prise de masse et sèche.",
+    "description": "Upper Lower + Push Pull Legs, 5 séances par semaine. PDF avec carnet de suivi.",
     "brand": {"@type": "Brand", "name": "Aetherion Gym"},
-    "offers": {"@type": "Offer", "price": "59", "priceCurrency": "EUR", "availability": "https://schema.org/OutOfStock", "url": "https://aetherion-gymfashion.com/#programmes"}
+    "offers": {"@type": "Offer", "price": "59", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://aetherion-gymfashion.com/#programmes"}
   },
   {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Programme Sculpt — Femmes",
-    "description": "12 semaines, 3 séances par semaine. Tonifier, renforcer et sculpter la silhouette.",
+    "description": "Programme femme, 3 séances par semaine. PDF avec carnet de suivi.",
     "brand": {"@type": "Brand", "name": "Aetherion Gym"},
     "offers": {"@type": "Offer", "price": "27", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://aetherion-gymfashion.com/#programmes"}
   }
@@ -77,8 +77,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Comment je reçois mon programme ?", "acceptedAnswer": {"@type": "Answer", "text": "Ton programme t'est envoyé par e-mail immédiatement après le paiement. Tu peux le consulter sur téléphone, tablette ou ordinateur."}},
-    {"@type": "Question", "name": "Quel programme choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Fondation si tu débutes ou reprends, Hypertrophie si tu t'entraînes déjà et veux prendre du muscle, Élite si tu veux le programme le plus complet. Le programme Sculpt est conçu pour les femmes."}},
+    {"@type": "Question", "name": "Comment je reçois mon programme ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu le télécharges en PDF juste après le paiement et tu le reçois aussi par e-mail. Tu peux le consulter sur téléphone, tablette ou ordinateur."}},
+    {"@type": "Question", "name": "Quel programme choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Fondation si tu débutes ou reprends, Hypertrophie si tu t'entraînes déjà et veux prendre du muscle, Élite si tu peux t'entraîner 5 fois par semaine. Le programme Sculpt est conçu pour les femmes."}},
     {"@type": "Question", "name": "Faut-il une salle de sport ?", "acceptedAnswer": {"@type": "Answer", "text": "Les programmes sont pensés pour une salle de musculation classique (barres, haltères, machines)."}},
     {"@type": "Question", "name": "Est-ce un abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tu paies une seule fois et le programme t'appartient."}},
     {"@type": "Question", "name": "Puis-je être remboursé ?", "acceptedAnswer": {"@type": "Answer", "text": "Il s'agit d'un contenu numérique livré immédiatement. Les conditions exactes sont précisées dans nos conditions générales de vente."}}
@@ -141,14 +141,14 @@ html.no-js .loader,html.reduced .loader{display:none}
 .hdr.menu-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
 
 /* Hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding-bottom:clamp(40px,7vh,90px)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding-top:100px;padding-bottom:clamp(40px,7vh,90px)}
 .hero-media{position:absolute;inset:0;z-index:0}
 .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transform-origin:center}
 html.no-js .hero-media img,html.reduced .hero-media img{transform:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,11,.35) 0%,rgba(6,8,11,.15) 40%,rgba(6,8,11,.92) 88%,var(--bg) 100%);z-index:1}
 .hero-inner{position:relative;z-index:2;width:100%}
-.hero h1{font-size:clamp(64px,13.5vw,230px)}
-.hero h1 .line{display:block;overflow:hidden}
+.hero h1{font-size:clamp(56px,min(12vw,15vh),210px);line-height:1.12}
+.hero h1 .line{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
 .hero h1 .line span{display:inline-block}
 .hero h1 .accent{color:var(--hot)}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;flex-wrap:wrap}
@@ -313,7 +313,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   .hgal-end{width:70vw}
   .foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}
   .fact{padding:30px var(--pad)}
-  .hero h1{font-size:clamp(48px,17.5vw,120px)}
+  .hero h1{font-size:clamp(44px,16vw,120px)}
   .sec-head h2,.reveal-title{font-size:clamp(44px,14vw,90px)!important}
   .cta h2{font-size:clamp(40px,12.5vw,90px)!important}
 }
@@ -363,7 +363,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
       <span class="line"><span class="accent">avec méthode.</span></span>
     </h1>
     <div class="hero-row">
-      <p class="hero-sub">Des programmes de musculation structurés semaine par semaine. Tu sais exactement quoi faire à chaque séance : exercices, séries, répétitions, repos.</p>
+      <p class="hero-sub">Des programmes de musculation structurés, avec un carnet pour suivre tes progrès. Tu sais exactement quoi faire à chaque séance : exercices, séries, répétitions, repos.</p>
       <div class="hero-cta">
         <a href="#programmes" class="btn btn-primary">Voir les programmes <span class="arr">→</span></a>
         <a href="#methode" class="btn btn-ghost">La méthode</a>
@@ -374,8 +374,8 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Programmes structurés <em>✦</em></span><span>Accès immédiat</span><span>Paiement unique <em>✦</em></span><span>Aucun abonnement</span><span>Hommes &amp; Femmes <em>✦</em></span><span>Progression semaine par semaine</span>
-    <span>Programmes structurés <em>✦</em></span><span>Accès immédiat</span><span>Paiement unique <em>✦</em></span><span>Aucun abonnement</span><span>Hommes &amp; Femmes <em>✦</em></span><span>Progression semaine par semaine</span>
+    <span>Programmes structurés <em>✦</em></span><span>Accès immédiat</span><span>Paiement unique <em>✦</em></span><span>Aucun abonnement</span><span>Hommes &amp; Femmes <em>✦</em></span><span>Carnet de suivi inclus</span>
+    <span>Programmes structurés <em>✦</em></span><span>Accès immédiat</span><span>Paiement unique <em>✦</em></span><span>Aucun abonnement</span><span>Hommes &amp; Femmes <em>✦</em></span><span>Carnet de suivi inclus</span>
   </div>
 </div>
 
@@ -447,8 +447,8 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   <div class="faq-grid">
     <div><span class="eyebrow">FAQ</span><h2 class="display reveal-title" style="font-size:clamp(56px,8vw,130px);margin-top:14px">Questions<br>fréquentes</h2></div>
     <div id="faqList">
-      <div class="qa"><button aria-expanded="false">Comment je reçois mon programme ?<i></i></button><div class="qa-a"><p>Ton programme t'est envoyé par e-mail immédiatement après le paiement. Tu peux le consulter sur téléphone, tablette ou ordinateur.</p></div></div>
-      <div class="qa"><button aria-expanded="false">Quel programme choisir ?<i></i></button><div class="qa-a"><p>Fondation si tu débutes ou reprends, Hypertrophie si tu t'entraînes déjà et veux prendre du muscle, Élite si tu veux le programme le plus complet. Le programme Sculpt est conçu pour les femmes.</p></div></div>
+      <div class="qa"><button aria-expanded="false">Comment je reçois mon programme ?<i></i></button><div class="qa-a"><p>Tu le télécharges en PDF juste après le paiement et tu le reçois aussi par e-mail. Tu peux le consulter sur téléphone, tablette ou ordinateur.</p></div></div>
+      <div class="qa"><button aria-expanded="false">Quel programme choisir ?<i></i></button><div class="qa-a"><p>Fondation si tu débutes ou reprends, Hypertrophie si tu t'entraînes déjà et veux prendre du muscle, Élite si tu peux t'entraîner 5 fois par semaine. Le programme Sculpt est conçu pour les femmes.</p></div></div>
       <div class="qa"><button aria-expanded="false">Faut-il une salle de sport ?<i></i></button><div class="qa-a"><p>Les programmes sont pensés pour une salle de musculation classique (barres, haltères, machines).</p></div></div>
       <div class="qa"><button aria-expanded="false">Est-ce un abonnement ?<i></i></button><div class="qa-a"><p>Non. Tu paies une seule fois et le programme t'appartient.</p></div></div>
       <div class="qa"><button aria-expanded="false">Puis-je être remboursé ?<i></i></button><div class="qa-a"><p>Il s'agit d'un contenu numérique livré immédiatement. Les conditions exactes sont précisées dans nos conditions générales de vente.</p></div></div>
@@ -475,7 +475,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
         <p style="color:var(--muted);max-width:340px;font-size:14px">Programmes de musculation structurés pour hommes et femmes.</p>
       </div>
       <div><h4>Programmes</h4><a href="#programmes" data-go="h">Hommes</a><a href="#programmes" data-go="f">Femmes</a><a href="#methode">Méthode</a><a href="#faq">FAQ</a></div>
-      <div><h4>Informations</h4><a href="#">Contact</a><a href="#">Mentions légales</a><a href="#">Conditions générales de vente</a><a href="#">Politique de confidentialité</a></div>
+      <div><h4>Informations</h4><a href="/mentions-legales#contact">Contact</a><a href="/mentions-legales">Mentions légales</a><a href="/cgv">Conditions générales de vente</a><a href="/confidentialite">Politique de confidentialité</a></div>
     </div>
     <div class="foot-big" aria-hidden="true">Aetherion</div>
     <div class="foot-legal">
@@ -504,16 +504,16 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 <script>
 const PROGRAMS = {
   h: [
-    {id:"H1",name:"Fondation",level:"Débutant",price:19,img:"img/h1.webp",desc:"Poser des bases solides : technique, régularité et premiers gains de force.",
-     feat:["8 semaines","4 séances par semaine","Exercices détaillés","Progression semaine par semaine"]},
-    {id:"H2",name:"Hypertrophie",level:"Intermédiaire",price:27,img:"img/h2.webp",badge:"Le plus populaire",featured:true,desc:"Prendre du muscle avec un volume d'entraînement pensé pour la croissance.",
-     feat:["12 semaines","5 séances par semaine","Séries, répétitions et repos définis","Plan de progression des charges"]},
-    {id:"H3",soon:true,name:"Élite",level:"Avancé",price:59,img:"img/h3.webp",badge:"Le plus complet",desc:"Le programme complet pour une transformation physique sur le long terme.",
-     feat:["16 semaines","5 séances par semaine","Guide nutrition inclus","Phases prise de masse et sèche"]}
+    {id:"H1",name:"Fondation",level:"Débutant",price:19,img:"img/h1.webp",desc:"Push Pull Legs : une séance pour pousser, une pour tirer, une pour les jambes. La bonne base pour démarrer.",
+     feat:["3 séances par semaine","5 à 6 exercices par séance","Séries, répétitions et repos indiqués","Carnet de suivi sur 8 semaines"]},
+    {id:"H2",name:"Hypertrophie",level:"Intermédiaire",price:27,img:"img/h2.webp",badge:"Prise de muscle",featured:true,desc:"Upper + Push Pull Legs : une séance de plus pour le haut du corps, et beaucoup d'isolation pour prendre du muscle.",
+     feat:["4 séances par semaine","5 exercices par séance","Séries, répétitions et repos indiqués","Carnet de suivi sur 8 semaines"]},
+    {id:"H3",name:"Élite",level:"Avancé",price:59,img:"img/h3.webp",badge:"Le plus complet",desc:"Upper Lower + Push Pull Legs : le plus gros volume, avec les grands groupes musculaires travaillés deux fois par semaine.",
+     feat:["5 séances par semaine","5 à 6 exercices par séance","Séries, répétitions et repos indiqués","Carnet de suivi sur 8 semaines"]}
   ],
   f: [
-    {id:"F1",name:"Sculpt",level:"Tous niveaux",price:27,img:"img/bar.webp",badge:"Programme femme",featured:true,desc:"Tonifier, renforcer et sculpter la silhouette avec un plan clair et progressif.",
-     feat:["12 semaines","3 séances par semaine","Focus fessiers, jambes, gainage","Exercices détaillés"]}
+    {id:"F1",name:"Sculpt",level:"Tous niveaux",price:27,img:"img/bar.webp",badge:"Programme femme",featured:true,desc:"Un programme centré sur les fessiers et les jambes, complété par le haut du corps et le gainage.",
+     feat:["3 séances par semaine","Focus fessiers, jambes, gainage","Séries, répétitions et repos indiqués","Carnet de suivi sur 8 semaines"]}
   ]
 };
 const reduced = document.documentElement.classList.contains('reduced');

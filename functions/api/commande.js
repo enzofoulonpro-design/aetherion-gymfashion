@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
   if (!ids) return json({ erreur: "panier" }, 400);
   if (corps.accord !== true) return json({ erreur: "accord" }, 400);
   // On n'encaisse que si l'on peut livrer
-  if (!env.WHOP_API_KEY || !env.WHOP_ACCOUNT_ID || !env.WHOP_PRODUCT_ID || !env.PDFS) return json({ erreur: "ferme" }, 503);
+  if (env.VENTES_OUVERTES !== "oui" || !env.RESEND_API_KEY || !env.WHOP_API_KEY || !env.WHOP_ACCOUNT_ID || !env.WHOP_PRODUCT_ID || !env.PDFS) return json({ erreur: "ferme" }, 503);
   for (const id of ids) if (!(await env.PDFS.head(CATALOGUE[id].pdf))) return json({ erreur: "ferme" }, 503);
   const paiement = await creerPaiement(ids, env);
   return paiement ? json(paiement) : json({ erreur: "whop" }, 502);

@@ -20,7 +20,7 @@ const montre=(t,x,liens=[])=>{$("titre").textContent=t;$("texte").textContent=x;
 const retour=["Voir les programmes","https://aetherion-gymfashion.com/#programmes"];
 async function verifier(n){
   let d={};try{d=await (await fetch("/api/statut?payment="+encodeURIComponent(id))).json()}catch{}
-  if(d.paye)return montre("C'est payé, merci","Télécharge ton programme. Garde l'adresse de cette page pour le retrouver.",d.articles.map(a=>["Télécharger "+a.nom,"/api/telecharger?payment="+encodeURIComponent(id)+"&article="+a.id]));
+  if(d.paye)return montre("C'est payé, merci","Télécharge ton programme. Il arrive aussi par e-mail, en pièce jointe.",d.articles.map(a=>["Télécharger "+a.nom,"/api/telecharger?payment="+encodeURIComponent(id)+"&article="+a.id]));
   if(n>0)return setTimeout(()=>verifier(n-1),3000);
   montre("Paiement en attente","Nous n'avons pas encore la confirmation. Si tu viens de payer, actualise cette page dans quelques minutes.",[["Actualiser",location.href]]);
 }

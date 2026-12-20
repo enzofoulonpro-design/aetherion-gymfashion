@@ -6,16 +6,17 @@
 //   WHOP_WEBHOOK_SECRET  (secret)   secret du webhook (ws_...)
 //   WHOP_ACCOUNT_ID      (texte)    biz_...
 //   WHOP_PRODUCT_ID      (texte)    prod_... du produit « Programmes Aetherion Gym »
-//   RESEND_API_KEY       (secret)   facultatif : envoi des e-mails
+//   VENTES_OUVERTES      (texte)    oui  (à ajouter en dernier, quand le médiateur figure dans les CGV)
+//   RESEND_API_KEY       (secret)   envoi des e-mails avec les PDF joints
 //   FROM_EMAIL           (texte)    facultatif
 // Liaison R2 : PDFS -> bucket privé contenant les PDF
 export const CATALOGUE = {
-  H1: { nom: "Programme Fondation", detail: "4 séances par semaine (PPLU)", prix: 19, pdf: "fondation.pdf", dispo: true },
-  H2: { nom: "Programme Hypertrophie", detail: "5 séances par semaine (Upper Lower + PPL)", prix: 27, pdf: "hypertrophie.pdf", dispo: true },
-  // Passer dispo à true une fois elite.pdf déposé dans le bucket
-  H3: { nom: "Programme Élite", detail: "Bientôt disponible", prix: 59, pdf: "elite.pdf", dispo: false },
-  F1: { nom: "Programme Sculpt", detail: "3 séances par semaine", prix: 27, pdf: "sculpt.pdf", dispo: true },
+  H1: { nom: "Programme Fondation", detail: "Push Pull Legs, 3 séances par semaine", prix: 19, pdf: "fondation.pdf", dispo: true },
+  H2: { nom: "Programme Hypertrophie", detail: "Upper + Push Pull Legs, 4 séances par semaine", prix: 27, pdf: "hypertrophie.pdf", dispo: true },
+  H3: { nom: "Programme Élite", detail: "Upper Lower + Push Pull Legs, 5 séances par semaine", prix: 59, pdf: "elite.pdf", dispo: true },
+  F1: { nom: "Programme Sculpt", detail: "Programme femme, 3 séances par semaine", prix: 27, pdf: "sculpt.pdf", dispo: true },
 };
+export const CONTACT = "enzofoulonpro@gmail.com";
 export const SITE = "https://aetherion-gymfashion.com";
 export const CHECKOUT = "https://checkout.aetherion-gymfashion.com";
 const MARQUE = "aetherion-gym";
