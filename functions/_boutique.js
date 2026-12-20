@@ -32,17 +32,10 @@ export function lireArticles(ids) {
 }
 export const total = (ids) => ids.reduce((s, id) => s + CATALOGUE[id].prix, 0);
 
-// ── Génération d'un ID de commande lisible ──
-function genOrderId() {
-  const ts = Date.now().toString(36);
-  const rnd = Math.random().toString(36).slice(2, 8);
-  return `AGF-${ts}-${rnd}`;
-}
-
 // ── Créer une commande en D1 et obtenir l'URL de paiement ──
 export async function creerCommande(ids, email, env) {
-  const orderId = genOrderId();
-  const montant = total(ids);
+  const orderId = crypto.randomUUID();
+  const montant = total(ids);              // recalculé côté serveur, jamais confiance au client
   const slug = ids.join("-").toLowerCase();
 
   // Insérer dans D1
@@ -59,7 +52,7 @@ export async function creerCommande(ids, email, env) {
       amount: montant,
       product_id: slug,
       currency: "EUR",
-      return_url: `${SITE}/pay/return?order_id=${encodeURIComponent(orderId)}`,
+      return_url: `${SITE}/pay/return.html?order_id=${encodeURIComponent(orderId)}`,
       callback_url: `${SITE}/api/gateway-callback`,
     }),
   });
@@ -190,7 +183,7 @@ export async function envoyerEmail(commande, env) {
       reply_to: CONTACT,
       attachments: jointes,
       subject: "Ton programme Aetherion Gym est prêt",
-      html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#10151d;line-height:1.6"><h1 style="font-size:24px">Merci pour ta commande</h1><p>Ton PDF est joint à cet e-mail. Tu peux aussi le télécharger ici :</p><p><a href="${SITE}/pay/return?order_id=${encodeURIComponent(commande.order_id)}" style="display:inline-block;background:#d9ff3f;color:#0a0d02;font-weight:bold;padding:14px 24px;border-radius:999px;text-decoration:none">Télécharger</a></p><ul>${ids.map((i) => `<li>${CATALOGUE[i].nom} : ${CATALOGUE[i].prix} €</li>`).join("")}</ul><p style="font-size:13px;color:#5b6775">Commande ${commande.order_id}. Tu as demandé à recevoir ton programme immédiatement et reconnu perdre ton droit de rétractation dès que tu y as accès. Les conditions générales de vente sont jointes. TVA non applicable, article 293 B du CGI. Vendeur : Aetherion Gym, SIRET 102 457 652 00018. Une question ? Réponds à cet e-mail.</p></div>`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#10151d;line-height:1.6"><h1 style="font-size:24px">Merci pour ta commande</h1><p>Ton PDF est joint à cet e-mail. Tu peux aussi le télécharger ici :</p><p><a href="${SITE}/pay/return.html?order_id=${encodeURIComponent(commande.order_id)}" style="display:inline-block;background:#d9ff3f;color:#0a0d02;font-weight:bold;padding:14px 24px;border-radius:999px;text-decoration:none">Télécharger</a></p><ul>${ids.map((i) => `<li>${CATALOGUE[i].nom} : ${CATALOGUE[i].prix} €</li>`).join("")}</ul><p style="font-size:13px;color:#5b6775">Commande ${commande.order_id}. Tu as demandé à recevoir ton programme immédiatement et reconnu perdre ton droit de rétractation dès que tu y as accès. Les conditions générales de vente sont jointes. TVA non applicable, article 293 B du CGI. Vendeur : Aetherion Gym, SIRET 102 457 652 00018. Une question ? Réponds à cet e-mail.</p></div>`,
     }),
   });
 

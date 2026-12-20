@@ -567,7 +567,7 @@ document.addEventListener("click",e=>{
 document.getElementById("openCart").onclick=()=>openCart(true);
 document.getElementById("closeCart").onclick=()=>openCart(false);
 document.getElementById("overlay").onclick=()=>openCart(false);
-document.getElementById("checkout").onclick=()=>{if(cart.length)location.href="https://checkout.aetherion-gymfashion.com/?articles="+cart.join(",");else document.getElementById("drMsg").style.display="block"};
+document.getElementById("checkout").onclick=()=>{if(cart.length)location.href="/paiement?articles="+cart.join(",");else document.getElementById("drMsg").style.display="block"};
 
 // Header / menu
 const hdr=document.getElementById("hdr"), mm=document.getElementById("mmenu");
