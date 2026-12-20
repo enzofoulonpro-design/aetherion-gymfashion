@@ -35,18 +35,18 @@ input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-colo
   <section class="panneau" id="panneau" hidden>
     <h2>Paiement</h2>
     <form id="form">
+      <label for="email" style="display:block;font-weight:600;margin-bottom:6px">Ton e-mail (pour recevoir le programme)</label>
+      <input type="email" id="email" required placeholder="ton@email.com" style="width:100%;padding:14px 16px;border:1px solid #1b232e;border-radius:12px;background:#06080b;color:#eef4fa;font:inherit;margin-bottom:20px">
       <label><input type="checkbox" id="accord" required><span>Je demande à recevoir mon programme immédiatement et je reconnais perdre mon droit de rétractation de 14 jours dès que j'y ai accès. J'accepte les <a href="https://aetherion-gymfashion.com/cgv" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label>
       <button class="btn" id="payer">Continuer vers le paiement</button>
     </form>
-    <div id="whop"></div>
-    <p id="secours" hidden class="gris">Le formulaire ne s'affiche pas ? <a id="lienWhop">Payer sur la page Whop</a></p>
     <p id="msg" role="alert"></p>
   </section>
 </main>
 <script>
 const $=id=>document.getElementById(id), euro=n=>n.toLocaleString("fr-FR")+" €";
 const ids=(new URLSearchParams(location.search).get("articles")||"").split(",").filter(Boolean);
-const ERREURS={ferme:"Le paiement n'est pas encore ouvert. Réessaie bientôt.",whop:"Le paiement n'a pas pu démarrer. Rien n'a été débité, réessaie dans un instant.",accord:"Coche la case pour continuer."};
+const ERREURS={ferme:"Le paiement n'est pas encore ouvert. Réessaie bientôt.",gateway:"Le paiement n'a pas pu démarrer. Rien n'a été débité, réessaie dans un instant.",accord:"Coche la case pour continuer.",email:"Renseigne ton adresse e-mail pour recevoir le programme."};
 function ligne(a){const d=document.createElement("div");d.className="article";const g=document.createElement("div"),n=document.createElement("strong"),s=document.createElement("span"),p=document.createElement("em");n.textContent=a.nom;s.textContent=a.detail;s.className="gris";p.textContent=euro(a.prix);g.append(n,s);d.append(g,p);return d}
 (async()=>{
   const r=ids.length?await fetch("/api/commande?articles="+encodeURIComponent(ids.join(","))).catch(()=>null):null;
@@ -56,18 +56,11 @@ function ligne(a){const d=document.createElement("div");d.className="article";co
 })();
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();const b=$("payer");b.disabled=true;$("msg").textContent="";
-  let d={erreur:"whop"};
-  try{const r=await fetch("/api/commande",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({articles:ids,accord:$("accord").checked})});d=await r.json()}catch{}
-  if(d.erreur){$("msg").textContent=ERREURS[d.erreur]||ERREURS.whop;b.disabled=false;return}
-  $("lienWhop").href=d.url;
-  const s=document.createElement("script");s.src="https://cdn.whop.com/elements/amber/elements.js";s.setAttribute("data-whop-elements","");
-  s.onerror=()=>{location.href=d.url};
-  s.onload=()=>{try{
-    const c=window.WhopElements().checkout.create({checkoutConfiguration:d.id,returnUrl:location.origin+"/merci",locale:"fr",
-      onComplete:x=>{if(x.result==="payment"&&x.paymentId)location.href="/merci?payment="+encodeURIComponent(x.paymentId)}});
-    c.create("checkout").mount("#whop");$("form").hidden=true;$("secours").hidden=false;
-  }catch{location.href=d.url}};
-  document.head.append(s);
+  let d={erreur:"gateway"};
+  try{const r=await fetch("/api/commande",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({articles:ids,accord:$("accord").checked,email:$("email").value.trim()})});d=await r.json()}catch{}
+  if(d.erreur){$("msg").textContent=ERREURS[d.erreur]||ERREURS.gateway;b.disabled=false;return}
+  // Rediriger vers la page de paiement de la gateway
+  location.href=d.redirect_url;
 });
 </script>
 </body>

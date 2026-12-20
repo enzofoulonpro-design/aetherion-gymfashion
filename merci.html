@@ -15,17 +15,17 @@ h1{margin:34px 0 12px}.btns{display:grid;gap:12px;margin:28px 0}
   <h1 id="titre">Vérification…</h1><p id="texte" class="gris" role="status">Nous confirmons ton paiement.</p><div class="btns" id="btns"></div>
 </main>
 <script>
-const q=new URLSearchParams(location.search),id=q.get("payment")||q.get("payment_id"),statut=q.get("status"),$=x=>document.getElementById(x);
+const q=new URLSearchParams(location.search),orderId=q.get("order_id"),statut=q.get("status"),$=x=>document.getElementById(x);
 const montre=(t,x,liens=[])=>{$("titre").textContent=t;$("texte").textContent=x;$("btns").replaceChildren(...liens.map(([n,h])=>{const a=document.createElement("a");a.className="btn";a.textContent=n;a.href=h;return a}))};
 const retour=["Voir les programmes","https://aetherion-gymfashion.com/#programmes"];
 async function verifier(n){
-  let d={};try{d=await (await fetch("/api/statut?payment="+encodeURIComponent(id))).json()}catch{}
-  if(d.paye)return montre("C'est payé, merci","Télécharge ton programme. Il arrive aussi par e-mail, en pièce jointe.",d.articles.map(a=>["Télécharger "+a.nom,"/api/telecharger?payment="+encodeURIComponent(id)+"&article="+a.id]));
+  let d={};try{d=await (await fetch("/api/statut?order_id="+encodeURIComponent(orderId))).json()}catch{}
+  if(d.paye)return montre("C'est payé, merci","Télécharge ton programme. Il arrive aussi par e-mail, en pièce jointe.",d.articles.map(a=>["Télécharger "+a.nom,"/api/telecharger?order_id="+encodeURIComponent(orderId)+"&article="+a.id]));
   if(n>0)return setTimeout(()=>verifier(n-1),3000);
   montre("Paiement en attente","Nous n'avons pas encore la confirmation. Si tu viens de payer, actualise cette page dans quelques minutes.",[["Actualiser",location.href]]);
 }
 if(statut==="failed"||statut==="canceled")montre("Paiement non abouti","Ta commande n'a pas été payée. Tu peux recommencer.",[retour]);
-else if(id)verifier(8);else montre("Aucune commande","Cette page s'affiche après un achat.",[retour]);
+else if(orderId)verifier(8);else montre("Aucune commande","Cette page s'affiche après un achat.",[retour]);
 </script>
 </body>
 </html>
