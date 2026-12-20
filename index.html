@@ -42,7 +42,7 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Programme Fondation — Débutant",
-    "description": "8 semaines, 3 séances par semaine. Poser des bases solides : technique, régularité et premiers gains de force.",
+    "description": "8 semaines, 4 séances par semaine. Poser des bases solides : technique, régularité et premiers gains de force.",
     "brand": {"@type": "Brand", "name": "Aetherion Gym"},
     "offers": {"@type": "Offer", "price": "19", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://aetherion-gymfashion.com/#programmes"}
   },
@@ -50,7 +50,7 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Programme Hypertrophie — Intermédiaire",
-    "description": "12 semaines, 4 à 5 séances par semaine. Prendre du muscle avec un volume d'entraînement pensé pour la croissance.",
+    "description": "12 semaines, 5 séances par semaine. Prendre du muscle avec un volume d'entraînement pensé pour la croissance.",
     "brand": {"@type": "Brand", "name": "Aetherion Gym"},
     "offers": {"@type": "Offer", "price": "27", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://aetherion-gymfashion.com/#programmes"}
   },
@@ -60,13 +60,13 @@
     "name": "Programme Élite — Avancé",
     "description": "16 semaines, 5 séances par semaine. Guide nutrition inclus, phases prise de masse et sèche.",
     "brand": {"@type": "Brand", "name": "Aetherion Gym"},
-    "offers": {"@type": "Offer", "price": "59", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://aetherion-gymfashion.com/#programmes"}
+    "offers": {"@type": "Offer", "price": "59", "priceCurrency": "EUR", "availability": "https://schema.org/OutOfStock", "url": "https://aetherion-gymfashion.com/#programmes"}
   },
   {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Programme Sculpt — Femmes",
-    "description": "12 semaines, 3 à 4 séances par semaine. Tonifier, renforcer et sculpter la silhouette.",
+    "description": "12 semaines, 3 séances par semaine. Tonifier, renforcer et sculpter la silhouette.",
     "brand": {"@type": "Brand", "name": "Aetherion Gym"},
     "offers": {"@type": "Offer", "price": "27", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://aetherion-gymfashion.com/#programmes"}
   }
@@ -493,7 +493,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   <div class="dr-foot">
     <div class="dr-total"><span>Total</span><b id="drTotal">0 €</b></div>
     <button class="btn btn-primary" id="checkout">Passer au paiement</button>
-    <p class="dr-msg" id="drMsg">Version de test : le paiement n'est pas encore connecté.</p>
+    <p class="dr-msg" id="drMsg">Ajoute d'abord un programme à ton panier.</p>
   </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
@@ -505,15 +505,15 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 const PROGRAMS = {
   h: [
     {id:"H1",name:"Fondation",level:"Débutant",price:19,img:"img/h1.webp",desc:"Poser des bases solides : technique, régularité et premiers gains de force.",
-     feat:["8 semaines","3 séances par semaine","Exercices détaillés","Progression semaine par semaine"]},
+     feat:["8 semaines","4 séances par semaine","Exercices détaillés","Progression semaine par semaine"]},
     {id:"H2",name:"Hypertrophie",level:"Intermédiaire",price:27,img:"img/h2.webp",badge:"Le plus populaire",featured:true,desc:"Prendre du muscle avec un volume d'entraînement pensé pour la croissance.",
-     feat:["12 semaines","4 à 5 séances par semaine","Séries, répétitions et repos définis","Plan de progression des charges"]},
-    {id:"H3",name:"Élite",level:"Avancé",price:59,img:"img/h3.webp",badge:"Le plus complet",desc:"Le programme complet pour une transformation physique sur le long terme.",
+     feat:["12 semaines","5 séances par semaine","Séries, répétitions et repos définis","Plan de progression des charges"]},
+    {id:"H3",soon:true,name:"Élite",level:"Avancé",price:59,img:"img/h3.webp",badge:"Le plus complet",desc:"Le programme complet pour une transformation physique sur le long terme.",
      feat:["16 semaines","5 séances par semaine","Guide nutrition inclus","Phases prise de masse et sèche"]}
   ],
   f: [
     {id:"F1",name:"Sculpt",level:"Tous niveaux",price:27,img:"img/bar.webp",badge:"Programme femme",featured:true,desc:"Tonifier, renforcer et sculpter la silhouette avec un plan clair et progressif.",
-     feat:["12 semaines","3 à 4 séances par semaine","Focus fessiers, jambes, gainage","Exercices détaillés"]}
+     feat:["12 semaines","3 séances par semaine","Focus fessiers, jambes, gainage","Exercices détaillés"]}
   ]
 };
 const reduced = document.documentElement.classList.contains('reduced');
@@ -535,7 +535,7 @@ function renderOffers(g){
       <ul>${p.feat.map(f=>`<li>${f}</li>`).join("")}</ul>
       <div class="offer-foot">
         <div class="price">${fmt(p.price)}<small>Paiement unique</small></div>
-        <button class="btn ${p.featured?"btn-primary":"btn-ghost"}" data-add="${p.id}">Choisir</button>
+        ${p.soon?`<span style="color:var(--muted);font-weight:700">Bientôt disponible</span>`:`<button class="btn ${p.featured?"btn-primary":"btn-ghost"}" data-add="${p.id}">Choisir</button>`}
       </div>
     </div>
   </article>`).join("");
@@ -567,7 +567,7 @@ document.addEventListener("click",e=>{
 document.getElementById("openCart").onclick=()=>openCart(true);
 document.getElementById("closeCart").onclick=()=>openCart(false);
 document.getElementById("overlay").onclick=()=>openCart(false);
-document.getElementById("checkout").onclick=()=>{document.getElementById("drMsg").style.display="block"};
+document.getElementById("checkout").onclick=()=>{if(cart.length)location.href="https://checkout.aetherion-gymfashion.com/?articles="+cart.join(",");else document.getElementById("drMsg").style.display="block"};
 
 // Header / menu
 const hdr=document.getElementById("hdr"), mm=document.getElementById("mmenu");

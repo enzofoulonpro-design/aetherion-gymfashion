@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#06080b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Paiement — Aetherion Gym</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:16px/1.55 Manrope,system-ui,sans-serif;background:#06080b;color:#eef4fa;-webkit-font-smoothing:antialiased}a{color:inherit}h1,h2,.prix{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.15}h1{font-size:clamp(38px,6vw,60px);text-transform:uppercase}.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:14px;text-decoration:none}.logo b{width:34px;height:34px;border-radius:50%;background:#d9ff3f;color:#000;display:grid;place-items:center;font:400 18px Anton,Impact,sans-serif;letter-spacing:0}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:54px;text-align:center;padding:14px 28px;border:0;border-radius:999px;background:#d9ff3f;color:#0a0d02;font:800 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#e6ff7a}.btn:disabled{opacity:.55;cursor:wait}:focus-visible{outline:2px solid #d9ff3f;outline-offset:4px}.gris{color:#9aa8b8}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid #1b232e}
+main{max-width:1120px;margin:auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.article{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid #1b232e}
+.article strong,.article span{display:block}.article em{font-style:normal;font-weight:800;white-space:nowrap}
+#liste{margin-top:26px;border-top:1px solid #1b232e}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0}.prix{font-size:46px}
+.retour{display:inline-block;margin-top:10px}
+.panneau{background:#10151d;border-radius:20px;padding:clamp(20px,3vw,34px)}
+.panneau h2{font:800 22px Manrope,sans-serif;margin-bottom:16px}
+label{display:flex;gap:14px;align-items:flex-start;margin-bottom:24px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#d9ff3f}
+.panneau .btn{width:100%}#msg{margin-top:16px}#msg:empty{display:none}
+#secours{margin-top:18px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="https://aetherion-gymfashion.com/"><b>A</b>AETHERION GYM</a></header>
+<main>
+  <section>
+    <h1>Ta commande</h1>
+    <div id="liste"></div>
+    <div class="total" id="ligneTotal" hidden><span>Total</span><span class="prix" id="total"></span></div>
+    <p class="gris">Paiement unique, sans abonnement. Ton programme est un PDF à télécharger juste après le paiement.</p>
+    <a class="retour" href="https://aetherion-gymfashion.com/#programmes">Modifier ma commande</a>
+  </section>
+  <section class="panneau" id="panneau" hidden>
+    <h2>Paiement</h2>
+    <form id="form">
+      <label><input type="checkbox" id="accord" required><span>Je demande à recevoir mon programme immédiatement et je reconnais perdre mon droit de rétractation de 14 jours dès que j'y ai accès.</span></label>
+      <button class="btn" id="payer">Continuer vers le paiement</button>
+    </form>
+    <div id="whop"></div>
+    <p id="secours" hidden class="gris">Le formulaire ne s'affiche pas ? <a id="lienWhop">Payer sur la page Whop</a></p>
+    <p id="msg" role="alert"></p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id), euro=n=>n.toLocaleString("fr-FR")+" €";
+const ids=(new URLSearchParams(location.search).get("articles")||"").split(",").filter(Boolean);
+const ERREURS={ferme:"Le paiement n'est pas encore ouvert. Réessaie bientôt.",whop:"Le paiement n'a pas pu démarrer. Rien n'a été débité, réessaie dans un instant.",accord:"Coche la case pour continuer."};
+function ligne(a){const d=document.createElement("div");d.className="article";const g=document.createElement("div"),n=document.createElement("strong"),s=document.createElement("span"),p=document.createElement("em");n.textContent=a.nom;s.textContent=a.detail;s.className="gris";p.textContent=euro(a.prix);g.append(n,s);d.append(g,p);return d}
+(async()=>{
+  const r=ids.length?await fetch("/api/commande?articles="+encodeURIComponent(ids.join(","))).catch(()=>null):null;
+  if(!r||!r.ok){const p=document.createElement("p");p.style.padding="18px 0";p.textContent="Ton panier est vide ou contient un programme indisponible.";$("liste").append(p);return}
+  const c=await r.json();$("liste").append(...c.articles.map(ligne));$("total").textContent=euro(c.total);$("ligneTotal").hidden=false;
+  $("payer").textContent="Payer "+euro(c.total);$("panneau").hidden=false;
+})();
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();const b=$("payer");b.disabled=true;$("msg").textContent="";
+  let d={erreur:"whop"};
+  try{const r=await fetch("/api/commande",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({articles:ids,accord:$("accord").checked})});d=await r.json()}catch{}
+  if(d.erreur){$("msg").textContent=ERREURS[d.erreur]||ERREURS.whop;b.disabled=false;return}
+  $("lienWhop").href=d.url;
+  const s=document.createElement("script");s.src="https://cdn.whop.com/elements/amber/elements.js";s.setAttribute("data-whop-elements","");
+  s.onerror=()=>{location.href=d.url};
+  s.onload=()=>{try{
+    const c=window.WhopElements().checkout.create({checkoutConfiguration:d.id,returnUrl:location.origin+"/merci",locale:"fr",
+      onComplete:x=>{if(x.result==="payment"&&x.paymentId)location.href="/merci?payment="+encodeURIComponent(x.paymentId)}});
+    c.create("checkout").mount("#whop");$("form").hidden=true;$("secours").hidden=false;
+  }catch{location.href=d.url}};
+  document.head.append(s);
+});
+</script>
+</body>
+</html>
