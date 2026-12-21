@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aetherion Gym — Programmes de musculation</title>
-<meta name="description" content="Programmes de musculation Aetherion Gym pour hommes et femmes : Fondation, Hypertrophie, Élite et Sculpt. Accès immédiat après achat.">
+<title>Aetherion Gym — Programmes de musculation et coaching</title>
+<meta name="description" content="Programmes de musculation Aetherion Gym pour hommes et femmes : Fondation, Hypertrophie, Élite et Sculpt, et coaching 1:1 en visio dès 43 €.">
 <meta name="theme-color" content="#06080b">
 <link rel="canonical" href="https://aetherion-gymfashion.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aetherion Gym — Programmes de musculation hommes et femmes">
+<meta property="og:title" content="Aetherion Gym — Programmes de musculation et coaching 1:1">
 <meta property="og:description" content="Programmes de musculation structurés pour hommes et femmes, dès 19 €. Accès immédiat après achat. Fondation, Hypertrophie, Élite et Sculpt.">
 <meta property="og:url" content="https://aetherion-gymfashion.com/">
 <meta property="og:image" content="https://aetherion-gymfashion.com/img/hero.webp">
@@ -78,6 +78,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Comment je reçois mon programme ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu le télécharges en PDF juste après le paiement et tu le reçois aussi par e-mail. Tu peux le consulter sur téléphone, tablette ou ordinateur."}},
+    {"@type": "Question", "name": "Comment se passe un appel de coaching ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu choisis ton sujet et ton créneau sur la page Réserver un appel, tu paies en ligne et tu reçois la confirmation par e-mail. L'appel dure 1 h, en visio ou par téléphone, à partir de 43 €."}},
     {"@type": "Question", "name": "Quel programme choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Fondation si tu débutes ou reprends, Hypertrophie si tu t'entraînes déjà et veux prendre du muscle, Élite si tu peux t'entraîner 5 fois par semaine. Le programme Sculpt est conçu pour les femmes."}},
     {"@type": "Question", "name": "Faut-il une salle de sport ?", "acceptedAnswer": {"@type": "Answer", "text": "Les programmes sont pensés pour une salle de musculation classique (barres, haltères, machines)."}},
     {"@type": "Question", "name": "Est-ce un abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tu paies une seule fois et le programme t'appartient."}},
@@ -180,6 +181,25 @@ html.no-js .manifesto .w,html.reduced .manifesto .w{opacity:1}
 .sec-head p{max-width:380px;color:var(--muted)}
 
 /* Programs */
+.coaching{padding-top:clamp(40px,6vh,80px);padding-bottom:clamp(90px,14vh,160px)}
+.coach-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center}
+.coach-intro h2{font-size:clamp(56px,8.5vw,140px);margin:14px 0 22px}
+.coach-intro>p{color:#c5d1dd;font-size:18px;max-width:480px}
+.coach-points{list-style:none;padding:0;margin:30px 0 34px;display:grid;gap:14px;max-width:480px}
+.coach-points li{display:flex;gap:18px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.coach-points b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;min-width:76px;color:var(--hot)}
+.coach-points span{color:var(--muted);font-size:15px}
+.coach-card{background:var(--card);border:1px solid rgba(217,255,63,.35);border-radius:22px;overflow:hidden}
+.coach-img{position:relative;aspect-ratio:16/8;overflow:hidden}
+.coach-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.05)}
+.coach-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(16,21,29,.95))}
+.coach-img span{position:absolute;left:24px;bottom:14px;z-index:2;font-family:var(--display);font-size:clamp(34px,4vw,54px);text-transform:uppercase;line-height:1}
+.coach-list{padding:10px 24px 18px}
+.coach-list a{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-weight:700;transition:color .25s,padding .25s}
+.coach-list a:hover{color:var(--hot);padding-left:6px}
+.coach-list em{font-style:normal;font-family:var(--display);font-size:24px;font-weight:400;line-height:1}
+.coach-list .coach-more{border-bottom:0;color:var(--hot)}
+@media (max-width:900px){.coach-grid{grid-template-columns:minmax(0,1fr)}}
 .programs{padding-top:40px;padding-bottom:clamp(90px,14vh,160px)}
 .tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:34px}
 .tab{padding:12px 26px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:background .3s,color .3s}
@@ -262,7 +282,7 @@ html.no-js .step,html.reduced .step{opacity:1}
 .cta::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,8,11,.55),rgba(6,8,11,.92));z-index:1}
 .cta-inner{position:relative;z-index:2;width:100%}
 .cta h2{font-size:clamp(56px,11vw,190px)}
-.cta p{color:#c5d1dd;margin:22px auto 34px;max-width:480px}
+.cta p{color:#c5d1dd;margin:22px auto 34px;max-width:480px}.cta .hero-cta{justify-content:center}
 
 /* Footer */
 footer{padding:70px 0 40px;border-top:1px solid var(--line)}
@@ -340,7 +360,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   <a href="#top" class="logo" aria-label="Aetherion Gym, accueil"><span class="logo-mark">A</span>AETHERION GYM</a>
   <nav class="nav" aria-label="Navigation principale">
     <a href="#programmes">Programmes</a>
-    <a href="#salle">Coaching</a>
+    <a href="#coaching">Coaching</a>
     <a href="#methode">Méthode</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -352,7 +372,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 </header>
 <nav class="mmenu" id="mmenu" aria-label="Menu mobile">
   <a href="#programmes">Programmes</a>
-  <a href="#salle">Coaching</a>
+  <a href="#coaching">Coaching</a>
   <a href="#methode">Méthode</a>
   <a href="#faq">FAQ</a>
   <a href="/appel">Réserver un appel</a>
@@ -362,17 +382,17 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 <section class="hero">
   <div class="hero-media"><img src="img/hero.webp" alt="Salle de musculation plongée dans la pénombre, éclairée par une ligne de lumière blanche" width="1800" height="1200" fetchpriority="high"></div>
   <div class="hero-inner wrap">
-    <div class="hero-meta"><span>Hommes &amp; Femmes</span><span>Accès immédiat</span><span>Dès 19 €</span></div>
+    <div class="hero-meta"><span>Programmes dès 19 €</span><span>Coaching 1:1 dès 43 €</span><span>Hommes &amp; Femmes</span></div>
     <h1 class="display">
       <span class="line"><span>Construis</span></span>
       <span class="line"><span>ton corps</span></span>
       <span class="line"><span class="accent">avec méthode.</span></span>
     </h1>
     <div class="hero-row">
-      <p class="hero-sub">Des programmes de musculation structurés, avec un carnet pour suivre tes progrès. Tu sais exactement quoi faire à chaque séance : exercices, séries, répétitions, repos.</p>
+      <p class="hero-sub">Des programmes de musculation structurés pour savoir exactement quoi faire à chaque séance, et du <strong style="color:#fff">coaching en tête-à-tête</strong> pour aller plus loin : technique, nutrition, biomécanique.</p>
       <div class="hero-cta">
         <a href="#programmes" class="btn btn-primary">Voir les programmes <span class="arr">→</span></a>
-        <a href="#methode" class="btn btn-ghost">La méthode</a>
+        <a href="#coaching" class="btn btn-ghost">Réserver un coaching</a>
       </div>
     </div>
   </div>
@@ -380,8 +400,8 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Programmes structurés <em>✦</em></span><span>Accès immédiat</span><span>Paiement unique <em>✦</em></span><span>Aucun abonnement</span><span>Hommes &amp; Femmes <em>✦</em></span><span>Carnet de suivi inclus</span>
-    <span>Programmes structurés <em>✦</em></span><span>Accès immédiat</span><span>Paiement unique <em>✦</em></span><span>Aucun abonnement</span><span>Hommes &amp; Femmes <em>✦</em></span><span>Carnet de suivi inclus</span>
+    <span>Programmes structurés <em>✦</em></span><span>Accès immédiat</span><span>Paiement unique <em>✦</em></span><span>Aucun abonnement</span><span>Hommes &amp; Femmes <em>✦</em></span><span>Carnet de suivi inclus</span><span>Coaching 1:1 en visio <em>✦</em></span>
+    <span>Programmes structurés <em>✦</em></span><span>Accès immédiat</span><span>Paiement unique <em>✦</em></span><span>Aucun abonnement</span><span>Hommes &amp; Femmes <em>✦</em></span><span>Carnet de suivi inclus</span><span>Coaching 1:1 en visio <em>✦</em></span>
   </div>
 </div>
 
@@ -401,6 +421,33 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   </div>
   <div class="offers" id="offers"></div>
   <p class="programs-note">Paiement unique · Aucun abonnement · Programme envoyé par e-mail après achat</p>
+</section>
+
+<section class="coaching wrap" id="coaching">
+  <div class="coach-grid">
+    <div class="coach-intro">
+      <span class="eyebrow">Coaching 1:1</span>
+      <h2 class="display reveal-title">Un coach.<br><span style="color:var(--hot)">Pour toi.</span></h2>
+      <p>Un programme te dit quoi faire. Un appel avec moi t'explique pourquoi, corrige ta technique et adapte tout à ton corps et à ton objectif.</p>
+      <ul class="coach-points">
+        <li><b>1 h</b><span>en tête-à-tête, en visio ou par téléphone</span></li>
+        <li><b>10</b><span>sujets : muscu, nutrition, biomécanique, technique…</span></li>
+        <li><b>J+1</b><span>créneaux dès demain, confirmés tout de suite par e-mail</span></li>
+      </ul>
+      <a href="/appel" class="btn btn-primary">Réserver un appel <span class="arr">→</span></a>
+    </div>
+    <div class="coach-card">
+      <div class="coach-img"><img src="img/coach2.webp" alt="Coach et cliente passant en revue le plan d'entraînement" loading="lazy" width="1200" height="675"><span>Dès 43 € / h</span></div>
+      <div class="coach-list">
+        <a href="/appel?appel=decouverte-muscu"><span>Appel découverte muscu</span><em>43 €</em></a>
+        <a href="/appel?appel=decouverte-nutrition"><span>Appel découverte nutrition</span><em>71 €</em></a>
+        <a href="/appel?appel=analyse-technique"><span>Analyse technique vidéo</span><em>90 €</em></a>
+        <a href="/appel?appel=biomecanique"><span>Explication biomécanique</span><em>116 €</em></a>
+        <a href="/appel?appel=bilan-transformation"><span>Bilan transformation complet</span><em>160 €</em></a>
+        <a href="/appel" class="coach-more"><span>Voir les 10 sujets et les créneaux</span><em>→</em></a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="hgal" id="salle">
@@ -427,7 +474,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   <div class="fact"><b data-count="4">4</b><span>Programmes</span></div>
   <div class="fact"><b data-count="19" data-suffix=" €">19 €</b><span>Dès</span></div>
   <div class="fact"><b data-count="0">0</b><span>Abonnement</span></div>
-  <div class="fact"><b>24/7</b><span>Accès à ton programme</span></div>
+  <div class="fact"><b>1:1</b><span>Coaching en visio</span></div>
 </section>
 
 <section class="method wrap" id="methode">
@@ -456,6 +503,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
       <div class="qa"><button aria-expanded="false">Comment je reçois mon programme ?<i></i></button><div class="qa-a"><p>Tu le télécharges en PDF juste après le paiement et tu le reçois aussi par e-mail. Tu peux le consulter sur téléphone, tablette ou ordinateur.</p></div></div>
       <div class="qa"><button aria-expanded="false">Quel programme choisir ?<i></i></button><div class="qa-a"><p>Fondation si tu débutes ou reprends, Hypertrophie si tu t'entraînes déjà et veux prendre du muscle, Élite si tu peux t'entraîner 5 fois par semaine. Le programme Sculpt est conçu pour les femmes.</p></div></div>
       <div class="qa"><button aria-expanded="false">Faut-il une salle de sport ?<i></i></button><div class="qa-a"><p>Les programmes sont pensés pour une salle de musculation classique (barres, haltères, machines).</p></div></div>
+      <div class="qa"><button aria-expanded="false">Comment se passe un appel de coaching ?<i></i></button><div class="qa-a"><p>Tu choisis ton sujet et ton créneau sur la page <a href="/appel" style="color:var(--hot)">Réserver un appel</a>, tu paies en ligne et tu reçois la confirmation par e-mail. L'appel dure 1 h, en visio ou par téléphone, à partir de 43 €.</p></div></div>
       <div class="qa"><button aria-expanded="false">Est-ce un abonnement ?<i></i></button><div class="qa-a"><p>Non. Tu paies une seule fois et le programme t'appartient.</p></div></div>
       <div class="qa"><button aria-expanded="false">Puis-je être remboursé ?<i></i></button><div class="qa-a"><p>Il s'agit d'un contenu numérique livré immédiatement. Les conditions exactes sont précisées dans nos conditions générales de vente.</p></div></div>
     </div>
@@ -467,8 +515,8 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   <div class="cta-inner wrap">
     <span class="eyebrow">Commence aujourd'hui</span>
     <h2 class="display reveal-title" style="margin-top:16px">Ta prochaine<br>séance commence ici.</h2>
-    <p>Accès immédiat · Paiement unique · Dès 19 €</p>
-    <a href="#programmes" class="btn btn-primary">Choisir mon programme <span class="arr">→</span></a>
+    <p>Programmes dès 19 € · Coaching 1:1 dès 43 €</p>
+    <div class="hero-cta"><a href="#programmes" class="btn btn-primary">Choisir mon programme <span class="arr">→</span></a><a href="/appel" class="btn btn-ghost">Réserver un appel</a></div>
   </div>
 </section>
 </main>
