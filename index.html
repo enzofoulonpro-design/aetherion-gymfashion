@@ -129,6 +129,8 @@ html.no-js .loader,html.reduced .loader{display:none}
 .nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--hot);transform:scaleX(0);transform-origin:right;transition:transform .35s}
 .nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .hdr-right{display:flex;align-items:center;gap:10px}
+.call-btn{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--hot);color:#0a0d02;font-size:13px;font-weight:800;letter-spacing:.04em;transition:background .3s,transform .3s}
+.call-btn:hover{background:#e6ff7a;transform:translateY(-1px)}.call-btn .cb-court{display:none}.call-btn,.cart-btn,.burger{flex:none}.logo{white-space:nowrap}.call-btn i{font-style:normal;transition:transform .3s}.call-btn:hover i{transform:translateX(3px)}
 .cart-btn{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:13px;font-weight:700}
 .cart-btn b{background:var(--hot);color:#000;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
 .burger{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:50%;position:relative}
@@ -308,6 +310,8 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   .hero-meta{gap:16px;flex-wrap:wrap}
   .hero-row p{font-size:15px}
   .cart-btn span{display:none}
+  .call-btn{padding:10px 14px;font-size:12px}.call-btn i{display:none}.call-btn .cb-long{display:none}.call-btn .cb-court{display:inline}
+  .hdr .logo{font-size:12px;letter-spacing:.1em;gap:8px}
   .hgal{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
   .hgal-item,.hgal-item.wide{width:78vw;aspect-ratio:4/5;scroll-snap-align:center}
   .hgal-end{width:70vw}
@@ -341,6 +345,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
     <a href="#faq">FAQ</a>
   </nav>
   <div class="hdr-right">
+    <a class="call-btn" href="/appel"><span class="cb-long">Réserver un appel</span><span class="cb-court">Appel</span><i aria-hidden="true">→</i></a>
     <button class="cart-btn" id="openCart" aria-label="Ouvrir le panier"><span>Panier</span><b id="cartCount">0</b></button>
     <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
   </div>
@@ -350,6 +355,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   <a href="#salle">Coaching</a>
   <a href="#methode">Méthode</a>
   <a href="#faq">FAQ</a>
+  <a href="/appel">Réserver un appel</a>
 </nav>
 
 <main id="top">

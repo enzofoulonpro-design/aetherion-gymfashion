@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#06080b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Appel réservé — Aetherion Gym</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:16px/1.55 Manrope,system-ui,sans-serif;background:#06080b;color:#eef4fa;-webkit-font-smoothing:antialiased}a{color:inherit}h1,h2,.prix{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.15}h1{font-size:clamp(38px,6vw,60px);text-transform:uppercase}.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:14px;text-decoration:none}.logo b{width:34px;height:34px;border-radius:50%;background:#d9ff3f;color:#000;display:grid;place-items:center;font:400 18px Anton,Impact,sans-serif;letter-spacing:0}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:54px;text-align:center;padding:14px 28px;border:0;border-radius:999px;background:#d9ff3f;color:#0a0d02;font:800 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#e6ff7a}.btn:disabled{opacity:.55;cursor:wait}:focus-visible{outline:2px solid #d9ff3f;outline-offset:4px}.gris{color:#9aa8b8}
+body{min-height:100svh;display:grid;place-items:center;padding:24px}main{width:min(560px,100%)}
+h1{margin:34px 0 12px}.btns{display:grid;gap:12px;margin:28px 0}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="https://aetherion-gymfashion.com/"><b>A</b>AETHERION GYM</a>
+  <h1 id="titre">Vérification…</h1><p id="texte" class="gris" role="status">Nous confirmons ton paiement.</p><div class="btns" id="btns"></div>
+</main>
+<script>
+const q=new URLSearchParams(location.search),orderId=q.get("order_id"),statut=q.get("status"),$=x=>document.getElementById(x);
+const montre=(t,x,liens=[])=>{$("titre").textContent=t;$("texte").textContent=x;$("btns").replaceChildren(...liens.map(([n,h])=>{const a=document.createElement("a");a.className="btn";a.textContent=n;a.href=h;return a}))};
+const site=["Retour au site","https://aetherion-gymfashion.com/"],resa=["Réserver un appel","https://aetherion-gymfashion.com/appel"];
+async function verifier(n){
+  let d={};try{d=await (await fetch("/api/statut-appel?order_id="+encodeURIComponent(orderId))).json()}catch{}
+  if(d.paye&&d.conflit)return montre("Paiement reçu","Le créneau choisi a été pris pendant ton paiement. On t'a écrit par e-mail pour en caler un autre (ou te rembourser).",[site]);
+  if(d.paye)return montre("C'est réservé","« "+d.appel+" », "+d.quand+", en "+d.format.toLowerCase()+". La confirmation et le fichier agenda arrivent par e-mail.",[site]);
+  if(n>0)return setTimeout(()=>verifier(n-1),3000);
+  montre("Paiement en attente","Nous n'avons pas encore la confirmation. Si tu viens de payer, actualise cette page dans quelques minutes.",[["Actualiser",location.href]]);
+}
+if(statut==="failed"||statut==="canceled")montre("Paiement non abouti","Ton appel n'a pas été réservé. Tu peux recommencer.",[resa]);
+else if(orderId)verifier(8);else montre("Aucune réservation","Cette page s'affiche après la réservation d'un appel.",[resa]);
+</script>
+</body>
+</html>

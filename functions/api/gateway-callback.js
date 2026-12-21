@@ -1,4 +1,5 @@
 import { envoyerEmail, json, marquerPayee, verifierSignatureGateway } from "../_boutique.js";
+import { marquerAppelPaye } from "../_appels.js";
 
 // POST /api/gateway-callback
 // Appelé par la gateway après un paiement réussi.
@@ -30,6 +31,10 @@ export async function onRequestPost({ request, env }) {
   if (!order_id || !payment_id || amount == null) {
     return json({ ok: false, error: "champs_manquants" }, 400);
   }
+
+  // Réservation d'appel ? (même gateway, table séparée)
+  const appel = await marquerAppelPaye(order_id, payment_id, amount, currency || "EUR", env);
+  if (appel) return appel.ok ? json({ ok: true, already_paid: appel.already_paid }) : json({ ok: false, error: appel.reason }, 409);
 
   // Marquer la commande comme payée (idempotent sur payment_id)
   const result = await marquerPayee(order_id, payment_id, amount, currency || "EUR", env);

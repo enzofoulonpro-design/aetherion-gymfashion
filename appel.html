@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#06080b"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Réserver un appel — Aetherion Gym</title>
+<meta name="description" content="Réserve un appel d'1 h avec ton coach Aetherion Gym : musculation, nutrition, biomécanique, technique. Créneau au choix, paiement sécurisé.">
+<link rel="canonical" href="https://aetherion-gymfashion.com/appel">
+<style>
+*{box-sizing:border-box;margin:0}body{font:16px/1.55 Manrope,system-ui,sans-serif;background:#06080b;color:#eef4fa;-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,.prix{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(44px,7vw,84px);text-transform:uppercase}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:14px;text-decoration:none}.logo b{width:34px;height:34px;border-radius:50%;background:#d9ff3f;color:#000;display:grid;place-items:center;font:400 18px Anton,Impact,sans-serif;letter-spacing:0}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:56px;width:100%;padding:14px 28px;border-radius:999px;background:#d9ff3f;color:#0a0d02;font:800 16px Manrope,sans-serif;text-decoration:none}.btn:hover{background:#e6ff7a}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid #d9ff3f;outline-offset:3px}.gris{color:#9aa8b8}[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,4vw,48px);border-bottom:1px solid #1b232e;font-size:14px;font-weight:700}
+main{max-width:1240px;margin:auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(28px,4vw,56px);align-items:start}
+.intro{grid-column:1/-1}.intro p{max-width:620px;margin-top:14px;font-size:18px}
+.etape{margin-bottom:46px}.etape h2{font:800 13px Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8fd0ff;margin-bottom:18px}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.type{text-align:left;background:#10151d;border:1px solid #1b232e;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+.type:hover{border-color:#3a4656;transform:translateY(-2px)}.type[aria-pressed=true]{border-color:#d9ff3f;box-shadow:inset 0 0 0 1px #d9ff3f}
+.type strong{font-size:17px;line-height:1.3}.type span{font-size:14px;color:#9aa8b8;flex:1}.type em{font:400 30px Anton,Impact,sans-serif;font-style:normal}.type em small{font:700 13px Manrope,sans-serif;color:#9aa8b8;margin-left:4px}
+.jours{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.jour{flex:none;width:74px;padding:12px 6px;border:1px solid #1b232e;border-radius:14px;text-align:center;background:#10151d}
+.jour b{display:block;font:400 26px Anton,Impact,sans-serif}.jour small{display:block;font-size:12px;color:#9aa8b8;text-transform:uppercase;letter-spacing:.08em}
+.jour:disabled{opacity:.3;cursor:not-allowed}.jour[aria-pressed=true]{background:#d9ff3f;color:#0a0d02;border-color:#d9ff3f}.jour[aria-pressed=true] small{color:#0a0d02}
+.heures{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:16px}
+.heure{padding:12px;border:1px solid #1b232e;border-radius:999px;font-weight:800;background:#10151d}.heure[aria-pressed=true]{background:#d9ff3f;color:#0a0d02;border-color:#d9ff3f}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.champs .plein{grid-column:1/-1}
+.champs label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+input[type=text],input[type=email],input[type=tel],textarea{font:16px Manrope,sans-serif;color:#eef4fa;background:#10151d;border:1px solid #1b232e;border-radius:12px;padding:14px}textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#d9ff3f}
+.format{display:flex;gap:8px}.format button{flex:1;padding:14px;border:1px solid #1b232e;border-radius:12px;background:#10151d;font-weight:800}.format button[aria-pressed=true]{border-color:#d9ff3f;color:#d9ff3f}
+.recap{position:sticky;top:24px;background:#10151d;border-radius:20px;padding:28px}
+.recap h2{font:800 20px Manrope,sans-serif;margin-bottom:16px}.ligne{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #1b232e;font-size:15px}.ligne span:last-child{text-align:right;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0}.prix{font-size:48px}
+.accord{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#9aa8b8;margin:6px 0 20px;cursor:pointer}.accord input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#d9ff3f}
+#msg{margin-top:14px;font-size:14px;color:#ffb4a8}#msg:empty{display:none}
+.note{margin-top:16px;font-size:13px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.recap{position:static}}
+@media(max-width:560px){.champs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/"><b>A</b>AETHERION GYM</a><a href="/" class="gris">← Retour au site</a></header>
+<main>
+  <section class="intro">
+    <h1>Réserver un appel</h1>
+    <p class="gris">1 h en tête-à-tête, en visio ou par téléphone. Choisis ton sujet et ton créneau, paie en ligne, et l'appel est confirmé tout de suite par e-mail.</p>
+  </section>
+
+  <div>
+    <section class="etape"><h2>1 · Ton sujet</h2><div class="types" id="types"><p class="gris">Chargement…</p></div></section>
+    <section class="etape"><h2>2 · Ton créneau <span class="gris" style="letter-spacing:0;text-transform:none;font-weight:600">(heure de Paris)</span></h2>
+      <div class="jours" id="jours"></div><div class="heures" id="heures"></div><p class="gris" id="aucun" hidden>Aucun créneau libre ce jour-là.</p>
+    </section>
+    <section class="etape"><h2>3 · Tes coordonnées</h2>
+      <div class="champs">
+        <label>Nom et prénom<input type="text" id="nom" autocomplete="name" required></label>
+        <label>E-mail<input type="email" id="email" autocomplete="email" required></label>
+        <div class="plein"><span style="font-size:14px;font-weight:700;display:block;margin-bottom:6px">Format</span><div class="format" id="format"><button type="button" aria-pressed="true">Visio</button><button type="button" aria-pressed="false">Téléphone</button></div></div>
+        <label class="plein"><span>Téléphone <span class="gris" id="telInfo" style="font-weight:600">(facultatif)</span></span><input type="tel" id="telephone" autocomplete="tel"></label>
+        <label class="plein"><span>Ce dont tu veux parler <span class="gris" style="font-weight:600">(facultatif)</span></span><textarea id="message" maxlength="1000" placeholder="Ton niveau, ton objectif, ce qui bloque…"></textarea></label>
+      </div>
+    </section>
+  </div>
+
+  <aside class="recap" aria-live="polite">
+    <h2>Récapitulatif</h2>
+    <div class="ligne"><span class="gris">Appel</span><span id="rAppel">—</span></div>
+    <div class="ligne"><span class="gris">Créneau</span><span id="rQuand">—</span></div>
+    <div class="ligne"><span class="gris">Durée</span><span>1 h</span></div>
+    <div class="total"><span>Total</span><span class="prix" id="rPrix">—</span></div>
+    <label class="accord"><input type="checkbox" id="accord"><span>J'accepte les <a href="/cgv.html" target="_blank">conditions générales de vente</a> et je demande que l'appel ait lieu avant la fin du délai de rétractation de 14 jours. Je reconnais perdre ce droit une fois l'appel entièrement réalisé.</span></label>
+    <button class="btn" id="payer" disabled>Payer et réserver →</button>
+    <p id="msg" role="alert"></p>
+    <p class="note gris">Paiement sécurisé. Tu peux déplacer l'appel en répondant à l'e-mail de confirmation, au moins 24 h avant. TVA non applicable, art. 293 B du CGI.</p>
+  </aside>
+</main>
+<script>
+const $=id=>document.getElementById(id),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const etat={appel:null,jour:null,heure:null,format:"Visio"};let donnees={appels:[],jours:[]};
+const fmtJour=j=>{const d=new Date(j+"T12:00:00Z");return{s:d.toLocaleDateString("fr-FR",{weekday:"short",timeZone:"UTC"}).replace(".",""),n:d.getUTCDate(),m:d.toLocaleDateString("fr-FR",{month:"short",timeZone:"UTC"}).replace(".",""),long:d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+
+function rendreTypes(){
+  $("types").replaceChildren(...donnees.appels.map(a=>{const b=el("button","type",`<strong>${esc(a.nom)}</strong><span>${esc(a.detail)}</span><em>${a.prix} €<small>/ 1 h</small></em>`);b.type="button";b.setAttribute("aria-pressed",etat.appel===a.id);b.onclick=()=>{etat.appel=a.id;rendreTypes();maj()};return b}));
+}
+function rendreJours(){
+  $("jours").replaceChildren(...donnees.jours.map(j=>{const f=fmtJour(j.jour),b=el("button","jour",`<small>${f.s}</small><b>${f.n}</b><small>${f.m}</small>`);b.type="button";b.disabled=!j.heures.length;b.setAttribute("aria-pressed",etat.jour===j.jour);b.setAttribute("aria-label",f.long);b.onclick=()=>{etat.jour=j.jour;etat.heure=null;rendreJours();rendreHeures();maj()};return b}));
+}
+function rendreHeures(){
+  const j=donnees.jours.find(x=>x.jour===etat.jour);$("aucun").hidden=!j||j.heures.length>0;
+  $("heures").replaceChildren(...(j?j.heures:[]).map(h=>{const b=el("button","heure",`${h} h`);b.type="button";b.setAttribute("aria-pressed",etat.heure===h);b.onclick=()=>{etat.heure=h;rendreHeures();maj()};return b}));
+}
+function maj(){
+  const a=donnees.appels.find(x=>x.id===etat.appel);
+  $("rAppel").textContent=a?a.nom:"—";$("rPrix").textContent=a?a.prix+" €":"—";
+  $("rQuand").textContent=etat.jour&&etat.heure!=null?`${fmtJour(etat.jour).long} à ${etat.heure} h`:"—";
+  $("payer").disabled=!(a&&etat.jour&&etat.heure!=null);
+}
+$("format").onclick=e=>{const b=e.target.closest("button");if(!b)return;etat.format=b.textContent;[...$("format").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("telInfo").textContent=etat.format==="Téléphone"?"(obligatoire)":"(facultatif)"};
+
+const erreurs={nom:"Indique ton nom.",email:"Vérifie ton adresse e-mail.",telephone:"Indique un numéro de téléphone valide pour un appel téléphonique.",accord:"Coche la case pour accepter les conditions.",creneau:"Ce créneau n'est plus disponible, choisis-en un autre.",pris:"Quelqu'un vient de réserver ce créneau. Choisis-en un autre.",ferme:"Les réservations ouvrent très bientôt. Écris-nous à enzofoulonpro@gmail.com en attendant.",gateway:"Le paiement est momentanément indisponible. Réessaie dans quelques minutes."};
+$("payer").onclick=async()=>{
+  $("msg").textContent="";
+  if(!$("accord").checked)return $("msg").textContent=erreurs.accord;
+  $("payer").disabled=true;$("payer").textContent="Redirection vers le paiement…";
+  let d={};
+  try{const r=await fetch("/api/reservation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({appel:etat.appel,creneau:`${etat.jour} ${String(etat.heure).padStart(2,"0")}`,nom:$("nom").value,email:$("email").value,telephone:$("telephone").value,message:$("message").value,format:etat.format,accord:true})});d=await r.json()}catch{d={erreur:"gateway"}}
+  if(d.redirect_url)return location.href=d.redirect_url;
+  $("msg").textContent=erreurs[d.erreur]||"Une erreur est survenue. Réessaie.";
+  $("payer").textContent="Payer et réserver →";$("payer").disabled=false;
+  if(d.erreur==="pris"||d.erreur==="creneau"){etat.heure=null;charger()}
+};
+
+async function charger(){
+  try{donnees=await (await fetch("/api/creneaux")).json()}catch{$("types").innerHTML='<p class="gris">Impossible de charger les appels. Actualise la page.</p>';return}
+  const pre=new URLSearchParams(location.search).get("appel");if(!etat.appel&&donnees.appels.some(a=>a.id===pre))etat.appel=pre;
+  if(!etat.jour){const p=donnees.jours.find(j=>j.heures.length);etat.jour=p?p.jour:null}
+  rendreTypes();rendreJours();rendreHeures();maj();
+}
+charger();
+</script>
+</body>
+</html>
