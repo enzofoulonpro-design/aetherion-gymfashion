@@ -78,7 +78,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Comment je reçois mon programme ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu le télécharges en PDF juste après le paiement et tu le reçois aussi par e-mail. Tu peux le consulter sur téléphone, tablette ou ordinateur."}},
-    {"@type": "Question", "name": "Comment se passe un appel de coaching ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu choisis ton sujet et ton créneau sur la page Réserver un appel, tu paies en ligne et tu reçois la confirmation par e-mail. L'appel dure 1 h, en visio ou par téléphone, à partir de 43 €."}},
+    {"@type": "Question", "name": "Comment se passe un appel de coaching ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu peux commencer par une visio découverte de 20 min, offerte et sans carte bancaire. Ensuite, si tu veux continuer, tu choisis ton sujet et ton créneau sur la page Réserver un appel, tu paies en ligne et tu reçois la confirmation par e-mail. L'appel dure 1 h, en visio ou par téléphone, à partir de 43 €."}},
     {"@type": "Question", "name": "Quel programme choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Fondation si tu débutes ou reprends, Hypertrophie si tu t'entraînes déjà et veux prendre du muscle, Élite si tu peux t'entraîner 5 fois par semaine. Le programme Sculpt est conçu pour les femmes."}},
     {"@type": "Question", "name": "Faut-il une salle de sport ?", "acceptedAnswer": {"@type": "Answer", "text": "Les programmes sont pensés pour une salle de musculation classique (barres, haltères, machines)."}},
     {"@type": "Question", "name": "Est-ce un abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tu paies une seule fois et le programme t'appartient."}},
@@ -430,15 +430,17 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
       <h2 class="display reveal-title">Un coach.<br><span style="color:var(--hot)">Pour toi.</span></h2>
       <p>Un programme te dit quoi faire. Un appel avec moi t'explique pourquoi, corrige ta technique et adapte tout à ton corps et à ton objectif.</p>
       <ul class="coach-points">
+        <li><b>0 €</b><span>pour une première visio de 20 min, avant de payer quoi que ce soit</span></li>
         <li><b>1 h</b><span>en tête-à-tête, en visio ou par téléphone</span></li>
         <li><b>10</b><span>sujets : muscu, nutrition, biomécanique, technique…</span></li>
         <li><b>J+1</b><span>créneaux dès demain, confirmés tout de suite par e-mail</span></li>
       </ul>
-      <a href="/appel" class="btn btn-primary">Réserver un appel <span class="arr">→</span></a>
+      <div class="hero-cta"><a href="/appel?appel=visio-decouverte" class="btn btn-primary">Ma visio offerte <span class="arr">→</span></a><a href="/appel" class="btn btn-ghost">Réserver un appel</a></div>
     </div>
     <div class="coach-card">
       <div class="coach-img"><img src="img/coach2.webp" alt="Coach et cliente passant en revue le plan d'entraînement" loading="lazy" width="1200" height="675"><span>Dès 43 € / h</span></div>
       <div class="coach-list">
+        <a href="/appel?appel=visio-decouverte"><span>Visio découverte, 20 min</span><em style="color:var(--hot)">Offert</em></a>
         <a href="/appel?appel=decouverte-muscu"><span>Appel découverte muscu</span><em>43 €</em></a>
         <a href="/appel?appel=decouverte-nutrition"><span>Appel découverte nutrition</span><em>71 €</em></a>
         <a href="/appel?appel=analyse-technique"><span>Analyse technique vidéo</span><em>90 €</em></a>
@@ -503,7 +505,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
       <div class="qa"><button aria-expanded="false">Comment je reçois mon programme ?<i></i></button><div class="qa-a"><p>Tu le télécharges en PDF juste après le paiement et tu le reçois aussi par e-mail. Tu peux le consulter sur téléphone, tablette ou ordinateur.</p></div></div>
       <div class="qa"><button aria-expanded="false">Quel programme choisir ?<i></i></button><div class="qa-a"><p>Fondation si tu débutes ou reprends, Hypertrophie si tu t'entraînes déjà et veux prendre du muscle, Élite si tu peux t'entraîner 5 fois par semaine. Le programme Sculpt est conçu pour les femmes.</p></div></div>
       <div class="qa"><button aria-expanded="false">Faut-il une salle de sport ?<i></i></button><div class="qa-a"><p>Les programmes sont pensés pour une salle de musculation classique (barres, haltères, machines).</p></div></div>
-      <div class="qa"><button aria-expanded="false">Comment se passe un appel de coaching ?<i></i></button><div class="qa-a"><p>Tu choisis ton sujet et ton créneau sur la page <a href="/appel" style="color:var(--hot)">Réserver un appel</a>, tu paies en ligne et tu reçois la confirmation par e-mail. L'appel dure 1 h, en visio ou par téléphone, à partir de 43 €.</p></div></div>
+      <div class="qa"><button aria-expanded="false">Comment se passe un appel de coaching ?<i></i></button><div class="qa-a"><p>Tu peux commencer par une <a href="/appel?appel=visio-decouverte" style="color:var(--hot)">visio découverte de 20 min</a>, offerte et sans carte bancaire. Ensuite, si tu veux continuer, tu choisis ton sujet et ton créneau sur la page <a href="/appel" style="color:var(--hot)">Réserver un appel</a>, tu paies en ligne et tu reçois la confirmation par e-mail. L'appel dure 1 h, en visio ou par téléphone, à partir de 43 €.</p></div></div>
       <div class="qa"><button aria-expanded="false">Est-ce un abonnement ?<i></i></button><div class="qa-a"><p>Non. Tu paies une seule fois et le programme t'appartient.</p></div></div>
       <div class="qa"><button aria-expanded="false">Puis-je être remboursé ?<i></i></button><div class="qa-a"><p>Il s'agit d'un contenu numérique livré immédiatement. Les conditions exactes sont précisées dans nos conditions générales de vente.</p></div></div>
     </div>

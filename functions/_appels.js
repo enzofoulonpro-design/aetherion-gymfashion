@@ -3,10 +3,14 @@
 //
 // Utilise les mêmes réglages Cloudflare que la boutique (DB, GATEWAY_API_KEY, RESEND_API_KEY, VENTES_OUVERTES)
 // + la migration migrations/0002_appels.sql à appliquer sur la base D1.
+//   LIEN_VISIO (facultatif) : lien Google Meet permanent, ajouté automatiquement aux confirmations.
+//
+// La visio découverte (gratuit: true) se réserve sans paiement et reste ouverte même si VENTES_OUVERTES ≠ "oui".
 
 import { CONTACT, SITE, json } from "./_boutique.js";
 
 export const APPELS = {
+  "visio-decouverte":     { nom: "Visio découverte offerte", detail: "On fait connaissance, tu me parles de ton objectif et on voit ensemble quel coaching te convient. Sans paiement ni engagement.", prix: 0, duree: 20, gratuit: true },
   "decouverte-muscu":     { nom: "Appel découverte muscu", detail: "On fait le point sur ton niveau, tes objectifs et la bonne façon de t'entraîner.", prix: 43 },
   "coaching-femme":       { nom: "Coaching femme", detail: "Objectifs, choix des exercices et organisation de tes séances, pensés pour toi.", prix: 64 },
   "decouverte-nutrition": { nom: "Appel découverte nutrition", detail: "Tes habitudes, tes besoins et les premiers ajustements simples à mettre en place.", prix: 71 },
@@ -36,6 +40,7 @@ export const JOURS_FERMES = ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-
 export const CRENEAUX_BLOQUES = [];
 export const DELAI_MIN_H = 24;   // réservation au moins 24 h à l'avance
 export const HORIZON_J = 28;     // jusqu'à 4 semaines à l'avance
+export const MAX_VISIOS_JOUR = 3; // visios offertes par jour au maximum (garde des créneaux pour les appels payants)
 const BLOCAGE_MIN = 30;          // un créneau est retenu 30 min pendant le paiement
 
 const GATEWAY_API = "https://api.aetherion-lab.com/api/create-checkout";
@@ -128,6 +133,30 @@ export async function creerReservation(r, env) {
   return { order_id: orderId, redirect_url: data.redirect_url };
 }
 
+// ── Réserver la visio découverte offerte (sans paiement) : une par e-mail, MAX_VISIOS_JOUR par jour ──
+export async function reserverVisioOfferte(r, env) {
+  const orderId = crypto.randomUUID();
+  const email = r.email.toLowerCase();
+  const jour = r.creneau.slice(0, 10);
+  try {
+    const res = await env.DB.prepare(
+      `INSERT INTO appels (order_id, appel, creneau, amount, nom, email, telephone, format, message, status, expire_at)
+       SELECT ?1, ?2, ?3, 0, ?4, ?5, ?6, 'Visio', ?7, 'paid', datetime('now')
+       WHERE NOT EXISTS (SELECT 1 FROM appels WHERE appel = ?2 AND email = ?5 AND status = 'paid')
+         AND (SELECT COUNT(*) FROM appels WHERE appel = ?2 AND status = 'paid' AND substr(creneau, 1, 10) = ?8) < ?9`
+    ).bind(orderId, r.appel, r.creneau, r.nom, email, r.telephone, r.message, jour, MAX_VISIOS_JOUR).run();
+    if (!res.meta.changes) {
+      const deja = await env.DB.prepare("SELECT 1 AS x FROM appels WHERE appel = ? AND email = ? AND status = 'paid'").bind(r.appel, email).first();
+      return { erreur: deja ? "deja_offerte" : "jour_complet" };
+    }
+  } catch (e) {
+    if (String(e).includes("UNIQUE")) return { erreur: "pris" };
+    throw e;
+  }
+  try { await envoyerEmailsAppel({ ...r, order_id: orderId, email, format: "Visio", amount: 0, status: "paid" }, env); } catch (e) { console.error("E-mail visio", e); }
+  return { order_id: orderId, redirect_url: `/pay/appel.html?order_id=${orderId}` };
+}
+
 // ── Callback gateway pour un appel (idempotent) ──
 export async function marquerAppelPaye(orderId, paymentId, amount, currency, env) {
   let a;
@@ -158,8 +187,10 @@ export async function lireAppel(orderId, env) {
   return env.DB.prepare("SELECT order_id, appel, creneau, status, format FROM appels WHERE order_id = ?").bind(orderId).first();
 }
 
+const lienVisio = (a, env) => (a.format === "Visio" && /^https:\/\/\S+$/.test(env.LIEN_VISIO || "") ? env.LIEN_VISIO : "");
+
 // ── Fichier agenda (.ics) ──
-function ics(a) {
+function ics(a, lien) {
   const [jour, h] = a.creneau.split(" ");
   const debut = versUTC(jour, Number(h));
   const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -167,9 +198,10 @@ function ics(a) {
   return [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Aetherion Gym//Appels//FR", "METHOD:PUBLISH", "BEGIN:VEVENT",
     `UID:${a.order_id}@aetherion-gymfashion.com`, `DTSTAMP:${fmt(new Date())}`,
-    `DTSTART:${fmt(debut)}`, `DTEND:${fmt(new Date(debut.getTime() + 3600e3))}`,
+    `DTSTART:${fmt(debut)}`, `DTEND:${fmt(new Date(debut.getTime() + (APPELS[a.appel].duree || 60) * 60e3))}`,
     `SUMMARY:${esc(`Aetherion Gym — ${APPELS[a.appel].nom}`)}`,
-    `DESCRIPTION:${esc(`${a.nom} — ${a.email}${a.telephone ? " — " + a.telephone : ""}\nFormat : ${a.format}\n${a.message || ""}`)}`,
+    `DESCRIPTION:${esc(`${a.nom} — ${a.email}${a.telephone ? " — " + a.telephone : ""}\nFormat : ${a.format}\n${lien ? `Lien visio : ${lien}\n` : ""}${a.message || ""}`)}`,
+    ...(lien ? [`LOCATION:${esc(lien)}`] : []),
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
 }
@@ -178,7 +210,8 @@ async function envoyerEmailsAppel(a, env) {
   if (!env.RESEND_API_KEY) return;
   const appel = APPELS[a.appel];
   const quand = libelleCreneau(a.creneau);
-  const piece = [{ filename: "appel-aetherion-gym.ics", content: btoa(unescape(encodeURIComponent(ics(a)))) }];
+  const lien = lienVisio(a, env);
+  const piece = [{ filename: "appel-aetherion-gym.ics", content: btoa(unescape(encodeURIComponent(ics(a, lien)))) }];
   const envoyer = (to, subject, html, cle, jointes) => fetch(`${env.RESEND_API_BASE || "https://api.resend.com"}/emails`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": cle },
@@ -193,8 +226,17 @@ async function envoyerEmailsAppel(a, env) {
     return;
   }
 
-  await envoyer(a.email, `Ton appel Aetherion Gym est réservé : ${quand}`, `<div style="${style}"><h1 style="font-size:24px">C'est réservé</h1><p><strong>${e(appel.nom)}</strong> — 1 h<br>${e(quand)}<br>Format : ${e(a.format)}</p><p>${a.format === "Téléphone" ? "Je t'appelle au numéro que tu as indiqué." : "Tu recevras le lien de la visio par e-mail avant l'appel."} Le fichier joint ajoute l'appel à ton agenda.</p><p>Besoin de déplacer l'appel ? Réponds à cet e-mail au moins 24 h avant.</p><p style="font-size:13px;color:#5b6775">Montant payé : ${a.amount} €. Commande ${a.order_id}. Tu as demandé que l'appel ait lieu avant la fin du délai de rétractation de 14 jours. TVA non applicable, article 293 B du CGI. Vendeur : Aetherion Gym, SIRET 102 457 652 00018.</p></div>`, `${a.order_id}-client`, piece);
-  await envoyer(CONTACT, `📞 Nouvel appel : ${appel.nom} — ${quand}`, `<div style="${style}"><h1 style="font-size:22px">Nouvel appel réservé et payé</h1><p><strong>${e(appel.nom)}</strong> — ${a.amount} €<br>${e(quand)}<br>Format : ${e(a.format)}</p><p>${e(a.nom)}<br>${e(a.email)}<br>${e(a.telephone)}</p><p>${e(a.message)}</p><p>Ouvre le fichier joint pour l'ajouter à ton agenda.${a.format === "Visio" ? " Pense à envoyer le lien Google Meet au client." : ""}</p></div>`, `${a.order_id}-coach`, piece);
+  const btnVisio = lien ? `<p><a href="${e(lien)}" style="display:inline-block;background:#d9ff3f;color:#0a0d02;font-weight:bold;padding:14px 24px;border-radius:999px;text-decoration:none">Rejoindre la visio</a></p>` : "";
+  const infoVisio = lien ? "Connecte-toi avec le bouton ci-dessous à l'heure du rendez-vous." : "Tu recevras le lien de la visio par e-mail avant l'appel.";
+
+  if (appel.gratuit) {
+    await envoyer(a.email, `Ta visio découverte est réservée : ${quand}`, `<div style="${style}"><h1 style="font-size:24px">C'est réservé</h1><p><strong>${e(appel.nom)}</strong> — ${appel.duree} min<br>${e(quand)}</p><p>${infoVisio} Le fichier joint ajoute la visio à ton agenda.</p>${btnVisio}<p>Tu n'as rien à payer. Après la visio, si tu veux continuer, tu choisis ton coaching et tu le règles ici : <a href="${SITE}/appel">aetherion-gymfashion.com/appel</a>.</p><p>Un empêchement ? Réponds à cet e-mail pour déplacer ou annuler.</p></div>`, `${a.order_id}-client`, piece);
+    await envoyer(CONTACT, `🎥 Visio découverte : ${a.nom} — ${quand}`, `<div style="${style}"><h1 style="font-size:22px">Nouvelle visio découverte (offerte)</h1><p>${e(quand)} — ${appel.duree} min</p><p>${e(a.nom)}<br>${e(a.email)}<br>${e(a.telephone)}</p><p>${e(a.message)}</p><p>${lien ? `Lien visio (déjà envoyé au client) : <a href="${e(lien)}">${e(lien)}</a>` : "Pense à envoyer le lien Google Meet au client."}</p><p>Après la visio, envoie-lui le lien du coaching qui lui convient :</p><ul>${Object.entries(APPELS).filter(([, x]) => !x.gratuit).map(([id, x]) => `<li><a href="${SITE}/appel?appel=${id}">${e(x.nom)}</a> : ${x.prix} €</li>`).join("")}</ul></div>`, `${a.order_id}-coach`, piece);
+    return;
+  }
+
+  await envoyer(a.email, `Ton appel Aetherion Gym est réservé : ${quand}`, `<div style="${style}"><h1 style="font-size:24px">C'est réservé</h1><p><strong>${e(appel.nom)}</strong> — 1 h<br>${e(quand)}<br>Format : ${e(a.format)}</p><p>${a.format === "Téléphone" ? "Je t'appelle au numéro que tu as indiqué." : infoVisio} Le fichier joint ajoute l'appel à ton agenda.</p>${btnVisio}<p>Besoin de déplacer l'appel ? Réponds à cet e-mail au moins 24 h avant.</p><p style="font-size:13px;color:#5b6775">Montant payé : ${a.amount} €. Commande ${a.order_id}. Tu as demandé que l'appel ait lieu avant la fin du délai de rétractation de 14 jours. TVA non applicable, article 293 B du CGI. Vendeur : Aetherion Gym, SIRET 102 457 652 00018.</p></div>`, `${a.order_id}-client`, piece);
+  await envoyer(CONTACT, `📞 Nouvel appel : ${appel.nom} — ${quand}`, `<div style="${style}"><h1 style="font-size:22px">Nouvel appel réservé et payé</h1><p><strong>${e(appel.nom)}</strong> — ${a.amount} €<br>${e(quand)}<br>Format : ${e(a.format)}</p><p>${e(a.nom)}<br>${e(a.email)}<br>${e(a.telephone)}</p><p>${e(a.message)}</p><p>Ouvre le fichier joint pour l'ajouter à ton agenda.${a.format === "Visio" && !lien ? " Pense à envoyer le lien Google Meet au client." : ""}</p></div>`, `${a.order_id}-coach`, piece);
 }
 
 export { json };
