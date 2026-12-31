@@ -71,9 +71,15 @@ export async function creerCommande(ids, email, env) {
 // ── Lire une commande payée depuis D1 ──
 export async function lireCommande(orderId, env) {
   if (!orderId || typeof orderId !== "string" || orderId.length > 64) return null;
-  const row = await env.DB.prepare(
-    "SELECT order_id, articles, amount, status, payment_id FROM orders WHERE order_id = ? AND status = 'paid'"
-  ).bind(orderId).first();
+  let row;
+  try {
+    row = await env.DB.prepare(
+      "SELECT order_id, articles, amount, status, payment_id FROM orders WHERE order_id = ? AND status = 'paid'"
+    ).bind(orderId).first();
+  } catch (e) {
+    console.error("lireCommande", String(e), "db:", !!env.DB);
+    throw e; // la route appelante renvoie l'erreur au format JSON
+  }
   if (!row) return null;
   const ids = row.articles.split(",").filter((x) => Object.hasOwn(CATALOGUE, x));
   if (!ids.length) return null;
