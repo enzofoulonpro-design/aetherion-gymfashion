@@ -100,7 +100,7 @@ function maj(){
 }
 $("format").onclick=e=>{const b=e.target.closest("button");if(!b)return;etat.format=b.textContent;[...$("format").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("telInfo").textContent=etat.format==="Téléphone"?"(obligatoire)":"(facultatif)"};
 
-const erreurs={nom:"Indique ton nom.",email:"Vérifie ton adresse e-mail.",telephone:"Indique un numéro de téléphone valide pour un appel téléphonique.",accord:"Coche la case pour accepter les conditions.",creneau:"Ce créneau n'est plus disponible, choisis-en un autre.",pris:"Quelqu'un vient de réserver ce créneau. Choisis-en un autre.",ferme:"Les réservations ouvrent très bientôt. Écris-nous à enzofoulonpro@gmail.com en attendant.",gateway:"Le paiement est momentanément indisponible. Réessaie dans quelques minutes."};
+const erreurs={nom:"Indique ton nom.",email:"Vérifie ton adresse e-mail.",telephone:"Indique un numéro de téléphone valide pour un appel téléphonique.",accord:"Coche la case pour accepter les conditions.",creneau:"Ce créneau n'est plus disponible, choisis-en un autre.",pris:"Quelqu'un vient de réserver ce créneau. Choisis-en un autre.",ferme:"Les réservations ouvrent très bientôt. Écris-nous à contact@aetherion-gymfashion.com en attendant.",gateway:"Le paiement est momentanément indisponible. Réessaie dans quelques minutes."};
 $("payer").onclick=async()=>{
   $("msg").textContent="";
   if(!$("accord").checked)return $("msg").textContent=erreurs.accord;
